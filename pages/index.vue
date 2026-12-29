@@ -1,23 +1,29 @@
 <template>
   <main id="main-content" tabindex="-1">
     <section class="intro">
-      <h1>I build products, and tools I actually use.</h1>
-      <p class="intro__lead">
-        I’m John Oba, a product engineer and
-        <span class="whitespace-nowrap">co-founder</span> of
-        <a href="https://www.startuplist.africa" target="_blank" rel="noopener"
-          >StartupList Africa</a
-        >.
-      </p>
-      <div class="intro__actions">
-        <a class="btn-primary" href="#work">See my work</a>
-        <button type="button" class="btn-pill" @click="copyEmail">
-          {{ copied ? "Email copied" : "Copy my email" }}
-        </button>
-        <span class="sr-only" role="status">{{
-          copied ? email + " copied" : ""
-        }}</span>
+      <div>
+        <h1>I build products, and tools I actually use.</h1>
+        <p class="intro__lead">
+          I’m John Oba, a product engineer and
+          <span class="whitespace-nowrap">co-founder</span> of
+          <a
+            href="https://www.startuplist.africa"
+            target="_blank"
+            rel="noopener"
+            >StartupList Africa</a
+          >.
+        </p>
+        <div class="intro__actions">
+          <a class="btn-primary" href="#work">See my work</a>
+          <button type="button" class="btn-pill" @click="copyEmail">
+            {{ copied ? "Email copied" : "Copy my email" }}
+          </button>
+          <span class="sr-only" role="status">{{
+            copied ? email + " copied" : ""
+          }}</span>
+        </div>
       </div>
+      <SettlingFlower class="intro__visual" />
     </section>
 
     <section id="work" class="section-block" aria-labelledby="work-heading">
@@ -164,7 +170,15 @@ useSeoMeta({
 
 <style scoped>
 .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 32vw, 380px);
+  gap: var(--space-5);
+  align-items: center;
   padding-top: var(--space-6);
+}
+
+.intro__visual {
+  color: var(--control-border);
 }
 
 .intro h1 {
@@ -229,7 +243,11 @@ useSeoMeta({
 
 @media (max-width: 860px) {
   .intro {
+    grid-template-columns: minmax(0, 1fr);
     padding-top: var(--space-5);
+  }
+  .intro__visual {
+    max-width: 200px;
   }
   .lead__body,
   .pair {
