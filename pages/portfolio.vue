@@ -1,15 +1,10 @@
 <template>
   <main id="main-content" tabindex="-1">
-    <header class="page-hero reveal">
-      <div class="split-pill">
-        <span>PROJECTS</span>
-        <span class="split-pill__divider" aria-hidden="true" />
-        <span class="split-pill__accent">{{ projects.length }} FEATURED</span>
-      </div>
-      <h1>Things I’ve built<span>.</span></h1>
+    <header class="page-hero">
+      <h1>Things I’ve built.</h1>
       <p>
-        Products I’ve been running for years, open-source utilities, and weekend
-        experiments.
+        StartupList Africa has been running since 2020. Some of the others took
+        a few days.
       </p>
 
       <div class="filter-bar" role="group" aria-label="Filter projects">
@@ -44,14 +39,12 @@
           <div class="bento-card__body">
             <div>
               <div class="bento-card__meta">
-                <span>{{ project.category }}</span>
-                <span aria-hidden="true">·</span>
-                <span>{{ project.period }}</span>
+                {{ project.category }}, {{ project.period.toLowerCase() }}
               </div>
               <h2 class="bento-card__title">{{ project.title }}</h2>
               <p class="bento-card__summary">{{ project.summary }}</p>
             </div>
-            <span class="bento-card__arrow" aria-hidden="true">↗</span>
+            <span class="bento-card__arrow" aria-hidden="true">→</span>
           </div>
         </NuxtLink>
       </div>
@@ -60,8 +53,24 @@
     <section class="section-block">
       <div class="section-header">
         <div>
+          <h2>AfroLabs</h2>
+          <p>The web3 team I co-founded. We built these between 2021 and 2023.</p>
+        </div>
+        <a
+          href="https://github.com/AfroLabsInc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-pill"
+          >AfroLabs on GitHub ↗</a
+        >
+      </div>
+      <WorkRows :items="afrolabs" />
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <div>
           <h2>Smaller repos &amp; older experiments</h2>
-          <p>Side projects and prototypes up on GitHub.</p>
         </div>
         <a
           href="https://github.com/johnexzy"
@@ -71,64 +80,23 @@
           >GitHub ↗</a
         >
       </div>
-      <div class="surface-list">
-        <a
-          v-for="work in smallWorks"
-          :key="work.title"
-          :href="work.href"
-          class="surface-row"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div>
-            <h3>{{ work.title }}</h3>
-            <p>{{ work.description }}</p>
-          </div>
-          <span class="surface-row__tag">{{ work.category }}</span>
-          <span class="surface-row__arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <WorkRows :items="smallWorks" />
     </section>
 
     <section class="section-block">
       <div class="section-header">
         <div>
           <h2>Client &amp; team work</h2>
-          <p>Products and websites built with teams and founders.</p>
         </div>
-        <NuxtLink to="/about" class="btn-pill">Work history ↗</NuxtLink>
+        <NuxtLink to="/about" class="btn-pill">Work history →</NuxtLink>
       </div>
-      <div class="surface-list">
-        <component
-          :is="work.href ? 'a' : 'div'"
-          v-for="work in collaborations"
-          :key="work.title"
-          :href="work.href || undefined"
-          :target="work.href ? '_blank' : undefined"
-          :rel="work.href ? 'noopener noreferrer' : undefined"
-          :class="['surface-row', { 'surface-row--static': !work.href }]"
-        >
-          <div>
-            <div class="surface-row__title-row">
-              <h3>{{ work.title }}</h3>
-              <span v-if="work.status" class="surface-row__status">{{
-                work.status
-              }}</span>
-            </div>
-            <p>{{ work.description }}</p>
-          </div>
-          <span class="surface-row__tag">{{ work.discipline }}</span>
-          <span v-if="work.href" class="surface-row__arrow" aria-hidden="true"
-            >↗</span
-          >
-        </component>
-      </div>
+      <WorkRows :items="collaborations" />
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
-import { projects, smallWorks, collaborations } from "~/data/work";
+import { projects, afrolabs, smallWorks, collaborations } from "~/data/work";
 
 const filters = ["All", "Products", "Open source", "Experiments"];
 const activeFilter = ref("All");
@@ -150,10 +118,10 @@ const visibleProjects = computed(() =>
 );
 
 useSeoMeta({
-  title: "Projects — John Oba",
+  title: "Projects | John Oba",
   description:
-    "Products, Mac apps, open-source tools, and experiments built by John Oba (Afrodev).",
-  ogTitle: "Projects — John Oba",
+    "StartupList Africa, Now, Oystack, Pixelator, and everything else John Oba (Afrodev) has built.",
+  ogTitle: "Projects | John Oba",
 });
 </script>
 
@@ -162,24 +130,23 @@ useSeoMeta({
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 28px;
+  margin-top: var(--space-4);
   padding: 5px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--pill-shadow);
+  border: 1px solid var(--border);
 }
 
 .filter-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
-  border-radius: 11px;
+  border-radius: var(--radius-sm);
   border: 0;
   background: transparent;
-  font-size: 13.5px;
+  font-size: var(--text-2);
   font-weight: 500;
   color: var(--muted);
   transition:
@@ -198,18 +165,13 @@ useSeoMeta({
 }
 
 .filter-pill__count {
-  font: 500 11px/1 var(--mono);
-  opacity: 0.7;
-}
-
-.portfolio-grid-wrap {
-  margin-top: 24px;
+  font: 500 var(--text-2)/1 var(--sans);
 }
 
 .portfolio-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-6) var(--space-5);
 }
 
 @media (max-width: 720px) {

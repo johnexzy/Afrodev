@@ -525,7 +525,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
   .source-data__tables { grid-template-columns: 1fr; }
 }
 
-:global(.dark) .loss-chart {
+.dark .loss-chart {
   --genesis: #f0a34a;
   --gospels: #68a7ff;
 }

@@ -1,256 +1,127 @@
 <template>
   <footer class="site-footer">
-    <div class="footer-glow" aria-hidden="true" />
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-brand__row">
-          <svg
-            class="footer-emblem"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-          >
-            <g fill="currentColor">
-              <rect x="11.2" y="2.2" width="5.6" height="10.2" rx="2.8" />
-              <rect
-                x="11.2"
-                y="2.2"
-                width="5.6"
-                height="10.2"
-                rx="2.8"
-                transform="rotate(60 14 14)"
-              />
-              <rect
-                x="11.2"
-                y="2.2"
-                width="5.6"
-                height="10.2"
-                rx="2.8"
-                transform="rotate(120 14 14)"
-              />
-              <rect
-                x="11.2"
-                y="2.2"
-                width="5.6"
-                height="10.2"
-                rx="2.8"
-                transform="rotate(180 14 14)"
-              />
-              <rect
-                x="11.2"
-                y="2.2"
-                width="5.6"
-                height="10.2"
-                rx="2.8"
-                transform="rotate(240 14 14)"
-              />
-              <rect
-                x="11.2"
-                y="2.2"
-                width="5.6"
-                height="10.2"
-                rx="2.8"
-                transform="rotate(300 14 14)"
-              />
-            </g>
-            <circle cx="14" cy="14" r="2.7" class="footer-emblem__core" />
-          </svg>
-          <span>John Oba</span>
-        </div>
-        <p>
-          Software engineer in Lagos building web products, AI tools, and Mac
-          apps. Thanks for stopping by.
-        </p>
-      </div>
-
-      <div class="footer-columns">
-        <div>
-          <span class="footer-col-label">Site</span>
-          <NuxtLink :to="blogSite ? mainOrigin : '/'" :external="blogSite"
-            >Home</NuxtLink
-          >
-          <NuxtLink
-            :to="blogSite ? mainOrigin + '/portfolio' : '/portfolio'"
-            :external="blogSite"
-            >Projects</NuxtLink
-          >
-          <NuxtLink :to="blogSite ? '/' : blogOrigin" :external="!blogSite"
-            >Writing</NuxtLink
-          >
-          <NuxtLink
-            :to="blogSite ? mainOrigin + '/about' : '/about'"
-            :external="blogSite"
-            >About</NuxtLink
-          >
+    <div class="site-width">
+      <div class="footer-main">
+        <div class="footer-about">
+          <h2>Want to talk?</h2>
+          <p>
+            If you’re building something similar, or one of my projects broke on
+            you, email me.
+          </p>
+          <a :href="'mailto:' + email" class="footer-email">{{ email }}</a>
         </div>
 
-        <div>
-          <span class="footer-col-label">Elsewhere</span>
-          <a href="mailto:obajohn75@gmail.com">Email ↗</a>
-          <a
-            href="https://github.com/johnexzy"
-            target="_blank"
-            rel="noopener noreferrer"
+        <nav aria-label="Footer" class="footer-links">
+          <a href="https://github.com/johnexzy" target="_blank" rel="noopener"
             >GitHub ↗</a
           >
           <a
             href="https://linkedin.com/in/johnoba"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             >LinkedIn ↗</a
           >
-          <a href="#top" class="footer-top-link">Back to top ↑</a>
-        </div>
+          <a href="#top">Back to top ↑</a>
+        </nav>
       </div>
-    </div>
 
-    <div class="footer-wordmark" aria-hidden="true">
-      Afrodev<span>.</span>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© {{ new Date().getFullYear() }} John Oba</span>
-      <span>Lagos, Nigeria</span>
-      <span>Built with Nuxt</span>
+      <div class="footer-sign">
+        <span class="signature" role="img" aria-label="Afrodev, signed" />
+        <p>© {{ new Date().getFullYear() }} John Oba. Lagos, Nigeria.</p>
+      </div>
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
-import { blogOrigin, mainOrigin } from "~/utils/site";
-const blogSite = useRuntimeConfig().public.blogSite;
+import { email } from "~/utils/site";
 </script>
 
 <style scoped>
 .site-footer {
-  position: relative;
-  margin-top: 96px;
-  padding: clamp(36px, 5vw, 56px) clamp(24px, 4.5vw, 52px) 28px;
-  border-radius: var(--radius-stage);
-  background: var(--canvas);
-  border: 1px solid var(--border-subtle);
-  overflow: hidden;
-  isolation: isolate;
+  margin-top: var(--space-7);
+  padding: var(--space-6) 0 var(--space-5);
+  border-top: 1px solid var(--border);
 }
 
-.footer-glow {
-  position: absolute;
-  inset: auto -10% -42% -10%;
-  height: 75%;
-  background: var(--footer-glow);
-  pointer-events: none;
-  z-index: -1;
-}
-
-.footer-top {
+.footer-main {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
+  gap: var(--space-5);
 }
 
-.footer-brand {
-  max-width: 320px;
+.footer-about h2 {
+  font: 600 var(--text-6) / 1.15 var(--display);
+  letter-spacing: -0.025em;
 }
 
-.footer-brand__row {
+.footer-about p {
+  margin-top: var(--space-2);
+  max-width: 46ch;
+  color: var(--muted);
+}
+
+.footer-email {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font: 700 16px/1 var(--display);
-  letter-spacing: -0.025em;
-  color: var(--foreground);
-}
-
-.footer-emblem {
-  width: 22px;
-  height: 22px;
+  min-height: 44px;
+  margin-top: var(--space-2);
+  font-size: var(--text-4);
+  font-weight: 600;
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
-.footer-emblem__core {
-  fill: var(--canvas);
+.footer-email:hover {
+  color: var(--accent-hover);
 }
 
-.footer-brand p {
-  margin-top: 14px;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
-.footer-columns {
-  display: flex;
-  gap: 56px;
-}
-
-.footer-columns > div {
+.footer-links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.footer-col-label {
-  font: 500 11px/1.2 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--faint);
-  margin-bottom: 4px;
-}
-
-.footer-columns a {
-  font-size: 14px;
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-2);
   font-weight: 500;
   color: var(--muted);
-  transition: color 150ms ease;
 }
 
-.footer-columns a:hover {
+.footer-links a:hover {
   color: var(--foreground);
 }
 
-.footer-top-link {
-  color: var(--accent) !important;
-}
-
-.footer-wordmark {
-  margin: clamp(32px, 5vw, 56px) 0 18px;
-  font: 800 clamp(60px, 14.2vw, 176px)/0.88 var(--display);
-  letter-spacing: -0.055em;
-  color: var(--foreground);
-  text-align: center;
-  user-select: none;
-  opacity: 0.92;
-}
-
-.footer-wordmark span {
-  color: var(--accent);
-}
-
-.footer-bottom {
+.footer-sign {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
-  font: 12px/1.5 var(--mono);
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.signature {
+  width: 176px;
+  height: 68px;
+  background: var(--foreground);
+  mask: url("/afrodev-signature.svg") left bottom / contain no-repeat;
+  -webkit-mask: url("/afrodev-signature.svg") left bottom / contain no-repeat;
+}
+
+.footer-sign p {
+  font-size: var(--text-2);
   color: var(--muted);
 }
 
-@media (max-width: 720px) {
-  .site-footer {
-    margin-top: 64px;
-    border-radius: 24px;
-  }
-  .footer-top {
+@media (max-width: 640px) {
+  .footer-main,
+  .footer-sign {
     flex-direction: column;
-    gap: 32px;
-  }
-  .footer-columns {
-    width: 100%;
-    gap: 40px;
+    align-items: flex-start;
   }
 }
 </style>

@@ -5,28 +5,21 @@
     class="article-page reading-column"
     tabindex="-1"
   >
-    <div class="article-topbar">
-      <NuxtLink :to="writingHome" class="back-pill">← Writing</NuxtLink>
-      <span class="article-read-pill">{{ data.read_time }} read</span>
-    </div>
-
-    <header class="article-header reveal">
-      <div class="article-meta">
-        <time :datetime="isoDate(data.date)">{{ data.date }}</time>
-        <span v-if="categories.length" aria-hidden="true">·</span>
-        <span v-if="categories.length">{{ categories.join(" / ") }}</span>
-      </div>
+    <header class="article-header">
+      <NuxtLink :to="writingHome" class="back-pill">← All writing</NuxtLink>
       <h1>{{ data.title }}</h1>
-      <p v-if="data.description">{{ data.description }}</p>
-      <nav
-        v-if="data.tags?.length"
-        class="article-tags"
-        aria-label="Article tags"
-      >
-        <NuxtLink v-for="tag in data.tags" :key="tag" :to="tagLink(tag)">
-          {{ tagLabel(tag) }}
-        </NuxtLink>
-      </nav>
+      <p v-if="data.description" class="article-lead">{{ data.description }}</p>
+      <div class="article-meta">
+        <span
+          ><time :datetime="isoDate(data.date)">{{ data.date }}</time
+          >, {{ data.read_time }} read</span
+        >
+        <nav v-if="data.tags?.length" aria-label="Article tags">
+          <NuxtLink v-for="tag in data.tags" :key="tag" :to="tagLink(tag)">{{
+            tagLabel(tag)
+          }}</NuxtLink>
+        </nav>
+      </div>
     </header>
 
     <figure v-if="data.featured_image" class="article-cover">
@@ -57,14 +50,11 @@
       class="article-comments"
       aria-labelledby="responses-heading"
     >
-      <div class="article-comments__head">
-        <h2 id="responses-heading">Comments</h2>
-        <span class="mono">Via GitHub</span>
-      </div>
+      <h2 id="responses-heading">Comments</h2>
       <template v-if="!commentsOpen">
         <p>Got a question, correction, or thought to add?</p>
         <button type="button" class="btn-primary" @click="commentsOpen = true">
-          Load comments <span aria-hidden="true">↗</span>
+          Load comments
         </button>
         <small
           >Powered by utteranc.es. You’ll need a GitHub account to
@@ -78,12 +68,10 @@
 
     <section v-if="moreArticles.length" class="more-stories">
       <div class="section-header">
-        <div>
-          <h2>More posts</h2>
-        </div>
-        <NuxtLink :to="writingHome" class="btn-pill">All posts ↗</NuxtLink>
+        <h2>More posts</h2>
+        <NuxtLink :to="writingHome" class="text-link">All posts →</NuxtLink>
       </div>
-      <ListArticles :data="moreArticles" />
+      <ArticleRows :articles="moreArticles" />
     </section>
   </main>
 </template>
@@ -135,14 +123,6 @@ const moreArticles = computed(() =>
     .slice(0, 3),
 );
 
-const categories = computed(
-  () =>
-    data.value?.category
-      ?.split(",")
-      .map((category: string) => category.trim())
-      .filter(Boolean) || [],
-);
-
 const outline = computed(() => data.value?.body?.toc?.links || []);
 const ogImage = computed(() =>
   data.value?.og_image ? withBase(data.value.og_image, mainOrigin) : undefined,
@@ -161,106 +141,78 @@ useSeoMeta({
 </script>
 
 <style scoped>
-.article-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.article-read-pill {
-  padding: 7px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
-  font: 500 11px/1.2 var(--mono);
-  color: var(--muted);
-}
-
 .article-header {
-  margin: 28px 0 32px;
+  padding: var(--space-4) 0 var(--space-5);
+}
+
+.article-header h1 {
+  margin-top: var(--space-4);
+  font: 600 var(--text-6) / 1.15 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.article-lead {
+  margin-top: var(--space-3);
+  font-size: var(--text-4);
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .article-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font: 500 12px/1.5 var(--mono);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--text-2);
   color: var(--muted);
 }
 
-.article-header h1 {
-  font: 800 clamp(32px, 4.6vw, 52px)/1.08 var(--display);
-  letter-spacing: -0.04em;
-  margin: 16px 0 18px;
-  color: var(--foreground);
-  text-wrap: balance;
-}
-
-.article-header > p {
-  color: var(--muted);
-  font-size: 17.5px;
-  line-height: 1.68;
-}
-
-.article-tags {
+.article-meta nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
+  gap: var(--space-3);
 }
 
-.article-tags a {
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
-  color: var(--muted);
-  font: 500 11.5px/1.2 var(--mono);
-  transition:
-    color 150ms ease,
-    border-color 150ms ease;
+.article-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--accent);
 }
 
-.article-tags a:hover {
-  color: var(--foreground);
-  border-color: var(--border);
+.article-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .article-cover {
-  margin: 30px 0;
-  padding: 8px;
-  border-radius: 26px;
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
+  margin: 0 0 var(--space-5);
 }
 
 .article-cover img {
   display: block;
-  max-height: 440px;
   width: 100%;
+  max-height: 440px;
   object-fit: cover;
-  border-radius: 18px;
+  border-radius: var(--radius-md);
 }
 
 .article-outline {
-  margin: 28px 0 38px;
-  padding: 16px 20px;
-  border-radius: 20px;
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
-  font-size: 14px;
+  margin: var(--space-5) 0;
+  border-block: 1px solid var(--border);
 }
 
 .article-outline summary {
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 56px;
+  cursor: pointer;
   list-style: none;
   font-weight: 600;
-  color: var(--foreground);
 }
 
 .article-outline summary::-webkit-details-marker {
@@ -268,7 +220,7 @@ useSeoMeta({
 }
 
 .outline-plus {
-  font-size: 20px;
+  font-size: var(--text-5);
   line-height: 1;
   color: var(--accent);
   transition: transform 180ms var(--ease-out);
@@ -279,18 +231,13 @@ useSeoMeta({
 }
 
 .article-outline nav {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 16px;
-  margin-top: 14px;
-  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  padding-bottom: var(--space-3);
 }
 
 .article-outline nav a {
+  padding: var(--space-2) 0;
   color: var(--muted);
-  line-height: 1.45;
-  transition: color 150ms ease;
 }
 
 .article-outline nav a:hover {
@@ -298,47 +245,29 @@ useSeoMeta({
 }
 
 .article-comments {
-  margin-top: 64px;
-  padding: 28px;
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
-.article-comments__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.article-comments__head h2 {
-  font: 700 22px/1.2 var(--display);
-  letter-spacing: -0.03em;
-}
-
-.article-comments__head span {
-  font-size: 11px;
-  color: var(--muted);
+.article-comments h2 {
+  font: 600 var(--text-5) / 1.25 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .article-comments > p {
-  font-size: 15px;
+  margin: var(--space-2) 0 var(--space-3);
   color: var(--muted);
-  line-height: 1.65;
-  margin-bottom: 18px;
 }
 
 .article-comments > small {
   display: block;
-  font-size: 12px;
-  color: var(--faint);
-  line-height: 1.6;
-  margin-top: 14px;
+  margin-top: var(--space-3);
+  font-size: var(--text-2);
+  color: var(--muted);
 }
 
 .more-stories {
-  margin-top: 64px;
+  margin-top: var(--space-6);
 }
 </style>

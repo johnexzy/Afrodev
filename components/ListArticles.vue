@@ -1,38 +1,33 @@
 <template>
-  <div class="article-list">
-    <section
-      v-for="group in groupedArticles"
-      :key="group.year"
-      class="article-year"
-    >
-      <div class="article-year__header">
+  <div class="archive">
+    <section v-for="group in groups" :key="group.year" class="archive__year">
+      <div>
         <h2>{{ group.year }}</h2>
-        <span>{{ group.articles.length }} {{ group.articles.length === 1 ? "post" : "posts" }}</span>
+        <p>
+          {{ group.articles.length }}
+          {{ group.articles.length === 1 ? "post" : "posts" }}
+        </p>
       </div>
       <div class="surface-list">
         <NuxtLink
           v-for="article in group.articles"
           :key="article._path"
           :to="blogSite ? article._path : blogOrigin + article._path"
-          class="surface-row article-row"
+          class="surface-row"
         >
           <div>
             <h3>{{ article.title }}</h3>
-            <p v-if="showDescriptions">{{ article.description }}</p>
-            <div class="article-tags-inline">
-              <span>{{
-                article.tags?.map(tagLabel).join(" · ") ||
-                article.category?.split(",")[0]
-              }}</span>
-            </div>
+            <p>{{ article.description }}</p>
           </div>
-          <div class="article-row__meta">
+          <span class="surface-row__tag">
             <time :datetime="isoDate(article.date)">{{
               shortDate(article.date)
-            }}</time>
-            <span v-if="article.read_time">{{ article.read_time }}</span>
-          </div>
-          <span class="surface-row__arrow" aria-hidden="true">↗</span>
+            }}</time
+            ><template v-if="article.read_time"
+              >, {{ article.read_time }}</template
+            >
+          </span>
+          <span class="surface-row__arrow" aria-hidden="true">→</span>
         </NuxtLink>
       </div>
     </section>
@@ -40,95 +35,63 @@
 </template>
 
 <script setup lang="ts">
+import { isoDate, shortDate, yearOf } from "~/utils/articles";
 import { blogOrigin } from "~/utils/site";
-import { articleTime, yearOf, shortDate, isoDate } from "~/utils/articles";
-import { tagLabel } from "~/utils/articleTags";
-
-const blogSite = useRuntimeConfig().public.blogSite;
 
 interface Article {
   title?: string;
-  description?: string;
   date?: string;
   read_time?: string;
   _path?: string;
-  category?: string;
-  tags?: string[];
+  description?: string;
 }
 
-const props = withDefaults(
-  defineProps<{
-    data?: Article[] | null;
-    hideImages?: boolean;
-    showDescriptions?: boolean;
-  }>(),
-  { data: () => [], showDescriptions: false },
-);
+// Expects articles newest first.
+const props = defineProps<{ data: Article[] }>();
+const blogSite = useRuntimeConfig().public.blogSite;
 
-const groupedArticles = computed(() => {
-  const groups = new Map<string, Article[]>();
-  for (const article of [...(props.data || [])].sort(
-    (a, b) => articleTime(b.date) - articleTime(a.date),
-  )) {
-    const year = yearOf(article.date) || "Undated";
-    if (!groups.has(year)) groups.set(year, []);
-    groups.get(year)!.push(article);
+const groups = computed(() => {
+  const years = new Map<string, Article[]>();
+  for (const article of props.data) {
+    const year = yearOf(article.date);
+    years.set(year, [...(years.get(year) || []), article]);
   }
-  return Array.from(groups, ([year, articles]) => ({ year, articles }));
+  return Array.from(years, ([year, articles]) => ({ year, articles }));
 });
 </script>
 
 <style scoped>
-.article-list {
+.archive {
   display: grid;
-  gap: 32px;
+  margin-top: var(--space-3);
+  gap: var(--space-6);
 }
 
-.article-year__header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 0 8px 12px;
+.archive__year {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
 }
 
-.article-year__header h2 {
-  font: 700 22px/1 var(--display);
-  letter-spacing: -0.03em;
-  color: var(--foreground);
+h2 {
+  font: 600 var(--text-5) / 1.2 var(--display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-.article-year__header span {
-  font: 500 11.5px var(--mono);
-  color: var(--faint);
-}
-
-.article-tags-inline {
-  margin-top: 6px;
-  font: 500 11.5px/1.4 var(--mono);
-  color: var(--faint);
-}
-
-.article-row__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  font: 500 11.5px/1.4 var(--mono);
+.archive__year > div:first-child p {
+  font-size: var(--text-2);
   color: var(--muted);
-  white-space: nowrap;
 }
 
-.article-row__meta span {
-  color: var(--faint);
-  font-size: 11px;
-}
-
-@media (max-width: 640px) {
-  .article-row {
-    grid-template-columns: minmax(0, 1fr) 28px;
+@media (max-width: 860px) {
+  .archive__year {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .article-row__meta {
-    display: none;
+  .archive__year > div:first-child {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
   }
 }
 </style>

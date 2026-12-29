@@ -123,7 +123,7 @@
       <div class="oystack-app">
         <div class="app-chrome">
           <span class="traffic"><i /><i /><i /></span>
-          <span class="app-chrome__title">Oystack — Literature Review</span>
+          <span class="app-chrome__title">Oystack: Literature Review</span>
           <span class="app-chrome__badge">3 sources</span>
         </div>
         <div class="oystack-panes">
@@ -164,7 +164,7 @@
           <div class="oystack-qa">
             <div class="qa-q">Does retrieval reduce drift?</div>
             <div class="qa-a">
-              Yes — binding answers to indexed chunks cuts unsupported claims
+              Yes, binding answers to indexed chunks cuts unsupported claims
               and links directly back to the paper.
               <span class="qa-cite">[1] p. 4 ↗</span>
             </div>
@@ -195,7 +195,7 @@
               <div class="cinema-sun" />
               <div class="cinema-horizon" />
               <span class="cinema-play">▶</span>
-              <span class="cinema-pill">WS SYNC · 0ms drift</span>
+              <span class="cinema-pill">In sync</span>
             </div>
             <div class="cinema-controls">
               <span>14:22</span>
@@ -212,7 +212,7 @@
             <div class="chat-event">John paused at 14:22</div>
             <div class="chat-msg is-self">
               <strong>You</strong>
-              <span>haha caught it — playing again</span>
+              <span>haha caught it, playing again</span>
             </div>
             <div class="chat-input">Message room…</div>
           </div>
@@ -226,7 +226,7 @@
         <div class="mcu-window">
           <div class="app-chrome app-chrome--light">
             <span class="traffic"><i /><i /><i /></span>
-            <span class="app-chrome__title">Notes — Quarterly Plan</span>
+            <span class="app-chrome__title">Notes: Quarterly Plan</span>
           </div>
           <div class="mcu-window__body">
             <div class="mcu-doc-lines">
@@ -248,13 +248,13 @@
           <div class="mcu-inspector__head">
             <span class="mcu-dot" />
             <span>useui</span>
-            <span class="mcu-lang">Swift MCP</span>
+            <span class="mcu-lang">MCP server</span>
           </div>
           <div class="mcu-log">
             <div><span class="log-k">tool</span> ax_act(win: 412)</div>
             <div><span class="log-k">role</span> AXButton "Export PDF"</div>
             <div><span class="log-k">mode</span> background · no focus</div>
-            <div class="log-ok">✓ verified · 18ms</div>
+            <div class="log-ok">✓ verified</div>
           </div>
         </div>
       </div>
@@ -527,7 +527,7 @@ const pixelMosaic = Array.from({ length: 60 }, (_, i) => {
 .sla-front .browser-shot {
   height: calc(100% - 26px);
   object-fit: cover;
-  object-position: top center;
+  object-position: top left;
 }
 
 .work-exhibit:hover .sla-front {

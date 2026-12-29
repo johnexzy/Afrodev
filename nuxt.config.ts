@@ -87,15 +87,12 @@ export default defineNuxtConfig({
         lang: "en",
       },
       link: [
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
+          rel: "preload",
+          href: "/fonts/instrument-sans.woff2",
+          as: "font",
+          type: "font/woff2",
           crossorigin: "",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
         },
       ],
       script: [

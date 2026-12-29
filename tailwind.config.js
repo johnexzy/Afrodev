@@ -20,8 +20,7 @@ module.exports = {
       },
 
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "Instrument Sans", "sans-serif"],
-        inter: ["Plus Jakarta Sans", "Instrument Sans", "sans-serif"],
+        sans: ["Instrument Sans", "sans-serif"],
       }, //end of fontFamily
     },
   },

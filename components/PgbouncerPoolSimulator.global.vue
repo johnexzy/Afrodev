@@ -523,12 +523,12 @@ loadScenario("burst");
 }
 
 .sim-summary__badge.is-ok {
-  color: #15803d;
+  color: #166534;
   background: rgba(34, 197, 94, 0.14);
 }
 
 .sim-summary__badge.is-warn {
-  color: #c2410c;
+  color: #9a3412;
   background: rgba(255, 77, 0, 0.12);
 }
 
@@ -537,15 +537,15 @@ loadScenario("burst");
   background: rgba(239, 68, 68, 0.14);
 }
 
-:global(.dark) .sim-summary__badge.is-ok {
+.dark .sim-summary__badge.is-ok {
   color: #4ade80;
 }
 
-:global(.dark) .sim-summary__badge.is-warn {
+.dark .sim-summary__badge.is-warn {
   color: #fb923c;
 }
 
-:global(.dark) .sim-summary__badge.is-danger {
+.dark .sim-summary__badge.is-danger {
   color: #f87171;
 }
 
@@ -587,8 +587,8 @@ loadScenario("burst");
 }
 
 .sim-btn--primary {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
   color: #ffffff;
 }
 
@@ -683,10 +683,10 @@ loadScenario("burst");
 }
 
 .client-chip.is-active .client-chip__meta {
-  color: #15803d;
+  color: #166534;
 }
 
-:global(.dark) .client-chip.is-active .client-chip__meta {
+.dark .client-chip.is-active .client-chip__meta {
   color: #4ade80;
 }
 
@@ -809,7 +809,7 @@ loadScenario("burst");
 }
 
 .queue-pill small {
-  color: var(--accent);
+  color: var(--accent-hover);
   font-size: 0.6rem;
   text-transform: uppercase;
 }
@@ -905,10 +905,10 @@ loadScenario("burst");
 }
 
 .server-slot.is-busy .server-slot__owner {
-  color: #15803d;
+  color: #166534;
 }
 
-:global(.dark) .server-slot.is-busy .server-slot__owner {
+.dark .server-slot.is-busy .server-slot__owner {
   color: #4ade80;
 }
 
@@ -990,8 +990,8 @@ loadScenario("burst");
     border-color: var(--foreground);
   }
   .sim-btn--primary:not(:disabled):hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
+    background: var(--accent-fill-hover);
+    border-color: var(--accent-fill-hover);
   }
 }
 

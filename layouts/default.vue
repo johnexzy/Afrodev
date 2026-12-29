@@ -1,8 +1,8 @@
 <template>
-  <div id="top" class="site-shell">
+  <div id="top">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <TheHeader />
-    <div class="site-main">
+    <div class="site-shell">
       <slot />
     </div>
     <TheFooter />

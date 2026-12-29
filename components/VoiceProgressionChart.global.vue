@@ -574,10 +574,10 @@ onBeforeUnmount(() => {
   .voice-track { padding: 0.9rem; }
 }
 
-:global(.dark) .voice-track--base { --track-color: #aab0ba; }
-:global(.dark) .voice-track--early { --track-color: #f0a34a; }
-:global(.dark) .voice-track--selected { --track-color: #68a7ff; }
-:global(.dark) .voice-track--later { --track-color: #b39bff; }
+.dark .voice-track--base { --track-color: #aab0ba; }
+.dark .voice-track--early { --track-color: #f0a34a; }
+.dark .voice-track--selected { --track-color: #68a7ff; }
+.dark .voice-track--later { --track-color: #b39bff; }
 
 @media (prefers-reduced-motion: reduce) {
   .voice-track,

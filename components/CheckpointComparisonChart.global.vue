@@ -265,8 +265,8 @@ function formatMetricValue(value: number) {
   .candidate-value { grid-column: 2; grid-row: 1; }
 }
 
-:global(.dark) .candidate-row--selected { --candidate-color: #68a7ff; }
-:global(.dark) .candidate-row--later { --candidate-color: #b39bff; }
+.dark .candidate-row--selected { --candidate-color: #68a7ff; }
+.dark .candidate-row--later { --candidate-color: #b39bff; }
 
 @media (prefers-reduced-motion: reduce) {
   .metric-controls button,

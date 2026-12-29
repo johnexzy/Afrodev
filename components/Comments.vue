@@ -32,7 +32,7 @@ onMounted(() => {
 </script>
 <style scoped>
 .discussion > p {
-  font-size: 14px;
+  font-size: var(--text-2);
   color: var(--muted);
   margin-bottom: 15px;
 }

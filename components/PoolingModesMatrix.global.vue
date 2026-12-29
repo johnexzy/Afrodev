@@ -408,10 +408,10 @@ function statusLabel(status: CompatStatus) {
 }
 
 .timeline-step.is-free small {
-  color: #15803d;
+  color: #166534;
 }
 
-:global(.dark) .timeline-step.is-free small {
+.dark .timeline-step.is-free small {
   color: #4ade80;
 }
 
@@ -452,12 +452,12 @@ function statusLabel(status: CompatStatus) {
 }
 
 .status-yes {
-  color: #15803d;
+  color: #166534;
   background: rgba(34, 197, 94, 0.14);
 }
 
 .status-caveat {
-  color: #c2410c;
+  color: #9a3412;
   background: rgba(255, 77, 0, 0.12);
 }
 
@@ -466,15 +466,15 @@ function statusLabel(status: CompatStatus) {
   background: rgba(239, 68, 68, 0.14);
 }
 
-:global(.dark) .status-yes {
+.dark .status-yes {
   color: #4ade80;
 }
 
-:global(.dark) .status-caveat {
+.dark .status-caveat {
   color: #fb923c;
 }
 
-:global(.dark) .status-no {
+.dark .status-no {
   color: #f87171;
 }
 

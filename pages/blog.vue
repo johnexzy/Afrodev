@@ -1,21 +1,23 @@
 <template>
   <main id="main-content" tabindex="-1">
-    <header class="page-hero reveal">
-      <div class="split-pill">
-        <span>WRITING</span>
-        <span class="split-pill__divider" aria-hidden="true" />
-        <span class="split-pill__accent">{{ data.length }} POSTS · {{ years }}</span>
-      </div>
-      <h1>Writing &amp; build logs<span>.</span></h1>
+    <header class="page-hero">
+      <h1>Writing.</h1>
       <p>
-        Stories from projects I’ve shipped, technical deep dives, and stuff I
-        figured out along the way.
+        I write about the problems I run into building software, from keeping
+        video playback in sync to fine-tuning a model for Bible narration. {{ data.length }} posts, {{ years }}.
       </p>
 
       <div class="blog-controls">
         <div class="search-box">
           <label for="writing-search" class="sr-only">Search posts</label>
-          <span class="search-icon" aria-hidden="true">⌕</span>
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="m13.5 13.5 4 4M15 9A6 6 0 1 1 3 9a6 6 0 0 1 12 0Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
           <input
             id="writing-search"
             v-model="search"
@@ -69,7 +71,7 @@
         <h2>Nothing matched.</h2>
         <p>Try another keyword or clear your filters to see everything.</p>
         <button type="button" class="btn-primary" @click="clearFilters">
-          Show all posts ↗
+          Show all posts
         </button>
       </div>
     </div>
@@ -176,15 +178,15 @@ const years = data.length
   : "";
 
 useSeoMeta({
-  title: "Writing — John Oba",
+  title: "Writing | John Oba",
   description:
-    "Technical deep dives, project stories, and engineering lessons by John Oba (Afrodev).",
+    "John Oba (Afrodev) on the problems behind real projects, from syncing video playback to fine-tuning a model for Bible narration.",
 });
 </script>
 
 <style scoped>
 .blog-controls {
-  margin-top: 28px;
+  margin-top: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -197,14 +199,20 @@ useSeoMeta({
   max-width: 560px;
   min-height: 48px;
   padding: 0 12px 0 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--pill-shadow);
+  border: 1px solid var(--control-border);
+}
+
+.search-box:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .search-icon {
-  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   color: var(--faint);
 }
 
@@ -214,7 +222,7 @@ useSeoMeta({
   border: 0;
   background: transparent;
   color: var(--foreground);
-  font-size: 14.5px;
+  font-size: var(--text-2);
   outline: none;
 }
 
@@ -223,13 +231,13 @@ useSeoMeta({
 }
 
 .search-clear {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
   border: 0;
-  background: var(--surface);
+  background: transparent;
   color: var(--muted);
-  font-size: 18px;
+  font-size: var(--text-3);
   flex-shrink: 0;
 }
 
@@ -244,18 +252,18 @@ useSeoMeta({
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background: var(--card);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border);
 }
 
 .reading-pill {
   display: inline-flex;
   align-items: center;
-  min-height: 34px;
+  min-height: 44px;
   padding: 0 13px;
-  border-radius: 10px;
-  font-size: 13px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-2);
   font-weight: 500;
   color: var(--muted);
   transition:
@@ -298,43 +306,36 @@ useSeoMeta({
   -moz-appearance: none;
   height: 44px;
   padding: 10px 36px 10px 14px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background-color: var(--card);
   background-image: none;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--control-border);
   color: var(--foreground);
-  font-size: 13px;
+  font-size: var(--text-2);
   font-weight: 500;
   line-height: 22px;
   cursor: pointer;
 }
 
 .search-count {
-  margin-top: 22px;
-  font: 500 12px var(--mono);
+  margin-bottom: var(--space-4);
+  font: 500 var(--text-2) var(--sans);
   color: var(--muted);
 }
 
-.archive-wrap {
-  margin-top: 24px;
-}
-
 .empty-search {
-  padding: 56px 24px;
-  text-align: center;
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--border);
 }
 
 .empty-search h2 {
-  font: 700 28px/1.2 var(--display);
+  font: 600 var(--text-5)/1.2 var(--display);
   letter-spacing: -0.03em;
 }
 
 .empty-search p {
   margin: 10px 0 22px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--text-2);
 }
 </style>

@@ -1,12 +1,7 @@
 <template>
   <NuxtLayout>
     <main id="main-content" tabindex="-1">
-      <section class="page-hero error-stage">
-        <div class="split-pill">
-          <span>ERROR {{ error.statusCode }}</span>
-          <span class="split-pill__divider" aria-hidden="true" />
-          <span class="split-pill__accent">AFRODEV</span>
-        </div>
+      <section class="page-hero">
         <h1>
           {{
             error.statusCode === 404 ? "Page not found." : "Something broke."
@@ -15,17 +10,18 @@
         <p>
           {{
             error.statusCode === 404
-              ? "That link doesn’t point to anything. You can head back home or check the projects and blog."
-              : "Couldn’t load this page. Try heading back home."
+              ? "There’s nothing at this address. Projects and writing are in the menu above."
+              : "This page didn’t load. Try reloading it."
           }}
         </p>
+        <p class="error-code">Error {{ error.statusCode }}</p>
         <div class="error-actions">
           <button
             type="button"
             class="btn-primary"
             @click="clearError({ redirect: '/' })"
           >
-            Back home ↗
+            Back home
           </button>
         </div>
       </section>
@@ -36,19 +32,16 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app";
 defineProps<{ error: NuxtError }>();
-useSeoMeta({ title: "Page unavailable — John Oba", robots: "noindex" });
+useSeoMeta({ title: "Page unavailable | John Oba", robots: "noindex" });
 </script>
 
 <style scoped>
-.error-stage {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-block: clamp(64px, 10vw, 110px);
+.page-hero .error-code {
+  margin-top: var(--space-2);
+  font-size: var(--text-2);
 }
 
 .error-actions {
-  margin-top: 28px;
+  margin-top: var(--space-4);
 }
 </style>

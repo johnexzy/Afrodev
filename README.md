@@ -38,13 +38,15 @@ pnpm preview
 ## Where to edit
 
 - `data/work.ts` — project narratives, categories, public links, smaller repositories, and collaborations.
-- `pages/index.vue` — featured work and selected article paths.
-- `pages/about.vue` — biography and experience.
+- `pages/index.vue` — home page; `featured` picks the three leading projects.
+- `data/career.ts` — work history, shared by the home and about pages.
+- `pages/about.vue` — biography.
 - `content/` — original Markdown articles, including their frontmatter.
 - `css/style.scss` — shared layout, light/dark tokens, typography, and reading styles.
-- `components/WorkExhibit.vue` — editorial project illustrations, not product screenshots.
-- `components/ProjectPlayground.vue` — explicitly labelled browser demonstrations for Now, PeerPlay, and Pixelator.
-- `components/ThreadStudy.vue` — the redrawable connection study on the home page.
+- `components/WorkExhibit.vue` — project visuals. StartupList Africa and Box.tools use real screenshots; the rest are illustrations and are captioned as such.
+- `components/ProjectPlayground.vue` — browser demonstrations for Now and PeerPlay. Pixelator uses `PixelMark.vue`.
+- `components/PixelMark.vue` — the adjustable flower mark on the home and Pixelator pages.
+- `components/CareerTimeline.vue` — the About page timeline, drawn from the career and project data.
 - `components/content/` — Markdown images and copyable code blocks.
 - `server/api/__sitemap__/urls.ts` — sitemap entries from the project data and published content.
 
@@ -71,11 +73,11 @@ tags: [technical, engineering]
 
 The first tag is the reading type: `technical` for guides and technical case studies, or `less-technical` for stories and reflections. Add a broad topic tag so readers can filter the archive. Current topics are `ai`, `blockchain`, `career`, `design`, `engineering`, `product`, `startups`, `systems`, and `web`.
 
-Images in `public/images` are referenced as `/images/...`. They load from the current site origin, including non-default development ports. Comments load on request through Utterances, using the existing GitHub discussion repository.
+Images in `public/images` are referenced as `/images/...`. Export covers at 1600 pixels wide. They load from the current site origin, including non-default development ports. Comments load on request through Utterances, using the existing GitHub discussion repository.
 
 ## Design and sources
 
-See [the refresh notes](docs/design-refresh.md) for the design direction, content evidence, and verification record. Fonts are hosted locally; their OFL licences are included in `public/fonts`.
+Follow [the design standard](docs/design-standard.md) for any visual change. See [the refresh notes](docs/design-refresh.md) for content evidence and the September 2026 record. Fonts are hosted locally; their OFL licences are included in `public/fonts`.
 
 ## Contact
 
