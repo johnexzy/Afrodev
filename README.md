@@ -45,7 +45,7 @@ pnpm preview
 - `css/style.scss` — shared layout, light/dark tokens, typography, and reading styles.
 - `components/WorkExhibit.vue` — project visuals. StartupList Africa and Box.tools use real screenshots; the rest are illustrations and are captioned as such.
 - `components/ProjectPlayground.vue` — browser demonstrations for Now and PeerPlay. Pixelator uses `PixelMark.vue`.
-- `components/PixelMark.vue` — the adjustable flower mark on the home and Pixelator pages.
+- `components/PixelMark.vue` — the adjustable flower mark on the Pixelator page.
 - `components/CareerTimeline.vue` — the About page timeline, drawn from the career and project data.
 - `components/content/` — Markdown images and copyable code blocks.
 - `server/api/__sitemap__/urls.ts` — sitemap entries from the project data and published content.

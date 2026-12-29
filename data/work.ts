@@ -205,45 +205,6 @@ export const projects: WorkProject[] = [
     ],
   },
   {
-    slug: "pixelator",
-    title: "Pixelator",
-    category: "Figma plugin",
-    kind: "Open source",
-    period: "2025–present",
-    role: "Creator",
-    summary:
-      "A Figma plugin that rebuilds artwork from squares, sparks, or your own components.",
-    description:
-      "I was placing tiny squares by hand for a game UI and got fed up. Pixelator does it for you. Pick a layer, choose how big the pixels should be, and you get shapes you can still edit.",
-    visual: "pixels",
-    details: [
-      {
-        title: "I took features out first",
-        text: "An early version had preview windows, several effects, and a choice of algorithms. It was overkill, so I cut it down to a simple slider.",
-      },
-      {
-        title: "Then version 2.0 added a few back",
-        text: "The first release only made squares. Since October 2026, it can also use sparks or a component from your file, and bend the pattern along a path you draw. You can reopen a result and change it.",
-      },
-      {
-        title: "Who uses it",
-        text: "Figma listed about 3,000 users in December 2026. The plugin has no network access, so your artwork isn’t sent anywhere.",
-      },
-    ],
-    stack: ["TypeScript", "Figma Plugin API", "Canvas"],
-    links: [
-      {
-        label: "Open in Figma",
-        href: "https://www.figma.com/community/plugin/1480301312138175062/pixelator",
-      },
-      { label: "View source", href: "https://github.com/johnexzy/pixelator" },
-      {
-        label: "Read the launch post",
-        href: `${blogOrigin}/introducing-pixelator-figma-plugin`,
-      },
-    ],
-  },
-  {
     slug: "xtts",
     title: "Fine-tuning XTTS v2",
     category: "Speech ML",
@@ -299,6 +260,45 @@ export const projects: WorkProject[] = [
     links: [
       { label: "Visit Box.tools", href: "https://box.tools" },
       { label: "Read the launch post", href: `${blogOrigin}/box.tools-launch` },
+    ],
+  },
+  {
+    slug: "pixelator",
+    title: "Pixelator",
+    category: "Figma plugin",
+    kind: "Open source",
+    period: "2025–present",
+    role: "Creator",
+    summary:
+      "A Figma plugin that rebuilds artwork from squares, sparks, or your own components.",
+    description:
+      "I was placing tiny squares by hand for a game UI and got fed up. Pixelator does it for you. Pick a layer, choose how big the pixels should be, and you get shapes you can still edit.",
+    visual: "pixels",
+    details: [
+      {
+        title: "I took features out first",
+        text: "An early version had preview windows, several effects, and a choice of algorithms. It was overkill, so I cut it down to a simple slider.",
+      },
+      {
+        title: "Then version 2.0 added a few back",
+        text: "The first release only made squares. Since October 2026, it can also use sparks or a component from your file, and bend the pattern along a path you draw. You can reopen a result and change it.",
+      },
+      {
+        title: "Who uses it",
+        text: "Figma listed about 3,000 users in December 2026. The plugin has no network access, so your artwork isn’t sent anywhere.",
+      },
+    ],
+    stack: ["TypeScript", "Figma Plugin API", "Canvas"],
+    links: [
+      {
+        label: "Open in Figma",
+        href: "https://www.figma.com/community/plugin/1480301312138175062/pixelator",
+      },
+      { label: "View source", href: "https://github.com/johnexzy/pixelator" },
+      {
+        label: "Read the launch post",
+        href: `${blogOrigin}/introducing-pixelator-figma-plugin`,
+      },
     ],
   },
 ];

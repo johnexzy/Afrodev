@@ -120,7 +120,7 @@ const visibleProjects = computed(() =>
 useSeoMeta({
   title: "Projects | John Oba",
   description:
-    "StartupList Africa, Now, Oystack, Pixelator, and everything else John Oba (Afrodev) has built.",
+    "StartupList Africa, Now, Oystack, UseUI, and everything else John Oba (Afrodev) has built.",
   ogTitle: "Projects | John Oba",
 });
 </script>

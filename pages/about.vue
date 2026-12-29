@@ -3,10 +3,7 @@
     <header class="page-hero about-hero">
       <div>
         <h1>Hey, I’m John Oba.</h1>
-        <p>
-          I’m a software engineer based in Lagos. Most people online know me as
-          Afrodev.
-        </p>
+        <p>I’m a product engineer. Most people online know me as Afrodev.</p>
       </div>
       <img
         src="/images/john-oba.jpg"
@@ -20,13 +17,14 @@
       <p>
         I started in 2016 with UNNKONET, a PHP site for students at the
         University of Nigeria, Nsukka. It had campus news and gist, a birthday
-        page, and a GP calculator.
+        page, and a GP calculator. I was frontend-heavy before I got into
+        backends. Now I work across the whole product.
       </p>
       <p>
-        In 2020 I <span class="whitespace-nowrap">co-founded</span>{{ " "
-        }}StartupList Africa, and I still run its engineering. Around it I’ve
-        worked on payments, live classes, smart contracts, and a voice model
-        that reads the Bible.
+        In 2020 I <span class="whitespace-nowrap">co-founded</span
+        >{{ " " }}StartupList Africa, and I still run its engineering. Around it
+        I’ve worked on payments, live classes, smart contracts, and a voice
+        model that reads the Bible.
       </p>
       <p>
         I like working with the teams on either side of a service. I want us to
@@ -147,7 +145,7 @@ const practices = [
 useSeoMeta({
   title: "About | John Oba",
   description:
-    "John Oba, also known as Afrodev, is a software engineer in Lagos and co-founder of StartupList Africa. Work history, talks, and projects since 2016.",
+    "John Oba, also known as Afrodev, is a product engineer and co-founder of StartupList Africa. Work history, talks, and projects since 2016.",
 });
 </script>
 

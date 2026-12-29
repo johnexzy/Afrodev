@@ -1,30 +1,23 @@
 <template>
   <main id="main-content" tabindex="-1">
     <section class="intro">
-      <div>
-        <h1>
-          I’m John Oba. I build backends, and fix small things that annoy me.
-        </h1>
-        <p class="intro__lead">
-          Software engineer in Lagos. I <span class="whitespace-nowrap">co-founded</span>{{ " " }}
-          <a href="https://www.startuplist.africa" target="_blank" rel="noopener"
-            >StartupList Africa</a
-          >
-          in 2020 and architected the data engine behind it. When I kept losing
-          things I’d copied, I built a clipboard app. When I got tired of
-          placing pixels by hand in Figma, I built a plugin.
-        </p>
-        <div class="intro__actions">
-          <a class="btn-primary" href="#work">See my work</a>
-          <button type="button" class="btn-pill" @click="copyEmail">
-            {{ copied ? "Email copied" : "Copy my email" }}
-          </button>
-          <span class="sr-only" role="status">{{
-            copied ? email + " copied" : ""
-          }}</span>
-        </div>
+      <h1>I build products, and tools I actually use.</h1>
+      <p class="intro__lead">
+        I’m John Oba, a product engineer and
+        <span class="whitespace-nowrap">co-founder</span> of
+        <a href="https://www.startuplist.africa" target="_blank" rel="noopener"
+          >StartupList Africa</a
+        >.
+      </p>
+      <div class="intro__actions">
+        <a class="btn-primary" href="#work">See my work</a>
+        <button type="button" class="btn-pill" @click="copyEmail">
+          {{ copied ? "Email copied" : "Copy my email" }}
+        </button>
+        <span class="sr-only" role="status">{{
+          copied ? email + " copied" : ""
+        }}</span>
       </div>
-      <PixelMark class="intro__mark" />
     </section>
 
     <section id="work" class="section-block" aria-labelledby="work-heading">
@@ -40,7 +33,9 @@
         />
         <div class="lead__body">
           <div>
-            <div class="bento-card__meta">{{ lead.role }}, {{ lead.period }}</div>
+            <div class="bento-card__meta">
+              {{ lead.role }}, {{ lead.period }}
+            </div>
             <h3 class="bento-card__title">
               {{ lead.title }}
               <span class="bento-card__arrow" aria-hidden="true">→</span>
@@ -107,8 +102,8 @@
         <div>
           <h2 id="writing-heading">Latest writing</h2>
           <p>
-            {{ articles.length }} posts since {{ firstYear }}, about problems
-            I ran into while building.
+            {{ articles.length }} posts since {{ firstYear }}, about problems I
+            ran into while building.
           </p>
         </div>
         <NuxtLink :to="blogOrigin" class="text-link">All posts →</NuxtLink>
@@ -132,8 +127,8 @@ async function copyEmail() {
 }
 
 const featured = ["startuplist-africa", "now", "oystack"];
-const [lead, ...pair] = featured.map(
-  (slug) => projects.find((project) => project.slug === slug)!,
+const [lead, ...pair] = featured.map((slug) =>
+  projects.find((project) => project.slug === slug)!,
 );
 const rest = projects.filter((project) => !featured.includes(project.slug));
 
@@ -157,10 +152,10 @@ const articles = (
 const firstYear = yearOf(articles.at(-1)?.date);
 
 useSeoMeta({
-  title: "John Oba (Afrodev) | Software Engineer",
+  title: "John Oba (Afrodev) | Product Engineer",
   description:
-    "Software engineer in Lagos. Co-founder of StartupList Africa, and maker of Now, UseUI, and Pixelator.",
-  ogTitle: "John Oba (Afrodev) | Software Engineer",
+    "John Oba is a product engineer and co-founder of StartupList Africa. Projects, open-source tools, and writing.",
+  ogTitle: "John Oba (Afrodev) | Product Engineer",
   ogDescription:
     "Projects, open-source tools, and writing by John Oba (Afrodev).",
   twitterCard: "summary",
@@ -169,14 +164,11 @@ useSeoMeta({
 
 <style scoped>
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  align-items: center;
-  gap: clamp(40px, 8vw, 112px);
   padding-top: var(--space-6);
 }
 
 .intro h1 {
+  max-width: 20ch;
   font: 600 var(--text-7) / 1.05 var(--display);
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -237,11 +229,7 @@ useSeoMeta({
 
 @media (max-width: 860px) {
   .intro {
-    grid-template-columns: minmax(0, 1fr);
     padding-top: var(--space-5);
-  }
-  .intro__mark {
-    max-width: 300px;
   }
   .lead__body,
   .pair {

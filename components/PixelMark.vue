@@ -21,12 +21,7 @@
         :max="cells.length - 1"
         :aria-valuetext="cell + ' pixels'"
       />
-      <p>
-        <slot>
-          My mark, redrawn the way my Figma plugin would.
-          <NuxtLink to="/work/pixelator">See Pixelator →</NuxtLink>
-        </slot>
-      </p>
+      <p><slot /></p>
     </figcaption>
   </figure>
 </template>
@@ -108,16 +103,5 @@ input:focus-visible {
 p {
   grid-column: 1 / -1;
   color: var(--muted);
-}
-
-a {
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 </style>

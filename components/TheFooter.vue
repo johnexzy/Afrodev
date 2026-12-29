@@ -27,7 +27,7 @@
 
       <div class="footer-sign">
         <span class="signature" role="img" aria-label="Afrodev, signed" />
-        <p>© {{ new Date().getFullYear() }} John Oba. Lagos, Nigeria.</p>
+        <p>© {{ new Date().getFullYear() }} John Oba.</p>
       </div>
     </div>
   </footer>
